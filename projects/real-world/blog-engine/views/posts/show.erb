@@ -1,0 +1,39 @@
+<article class="post-detail">
+  <h1><%= @post.title %></h1>
+  <div class="post-meta">
+    By <%= @post.user.name %> on <%= @post.published_at.strftime('%B %d, %Y at %I:%M %p') %>
+  </div>
+  <div class="post-content">
+    <%= markdown(@post.content) %>
+  </div>
+</article>
+
+<section class="comments-section">
+  <h2>Comments (<%= @comments.count %>)</h2>
+  
+  <% if authenticated? %>
+    <form action="/posts/<%= @post.id %>/comments" method="post" class="comment-form">
+      <textarea name="content" placeholder="Write a comment..." rows="4" required></textarea>
+      <button type="submit" class="btn">Post Comment</button>
+      <% unless admin? %>
+        <p class="note">Your comment will be visible after approval.</p>
+      <% end %>
+    </form>
+  <% else %>
+    <p><a href="/login?redirect_to=<%= request.path %>">Login</a> to post a comment.</p>
+  <% end %>
+
+  <div class="comments-list">
+    <% @comments.each do |comment| %>
+      <div class="comment" id="comment-<%= comment.id %>">
+        <div class="comment-header">
+          <strong><%= comment.user.name %></strong>
+          <span class="comment-date"><%= comment.created_at.strftime('%B %d, %Y at %I:%M %p') %></span>
+        </div>
+        <div class="comment-body">
+          <%= comment.content %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</section>

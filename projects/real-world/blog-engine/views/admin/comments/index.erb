@@ -1,0 +1,36 @@
+<h1>Manage Comments</h1>
+
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>Author</th>
+      <th>Post</th>
+      <th>Content</th>
+      <th>Status</th>
+      <th>Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @comments.each do |comment| %>
+      <tr>
+        <td><%= comment.user.name %></td>
+        <td><a href="/posts/<%= comment.post.id %>"><%= truncate(comment.post.title, 40) %></a></td>
+        <td><%= truncate(comment.content, 100) %></td>
+        <td><span class="badge <%= comment.approved? ? 'approved' : 'pending' %>"><%= comment.approved? ? 'Approved' : 'Pending' %></span></td>
+        <td><%= comment.created_at.strftime('%Y-%m-%d %H:%M') %></td>
+        <td>
+          <% unless comment.approved? %>
+            <form action="/admin/comments/<%= comment.id %>/approve" method="post" style="display: inline;">
+              <button type="submit" class="btn-sm">Approve</button>
+            </form>
+          <% end %>
+          <form action="/admin/comments/<%= comment.id %>" method="post" style="display: inline;">
+            <input type="hidden" name="_method" value="delete">
+            <button type="submit" class="btn-sm btn-danger" onclick="return confirm('Delete this comment?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

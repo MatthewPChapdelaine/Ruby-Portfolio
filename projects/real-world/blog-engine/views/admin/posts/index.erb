@@ -1,0 +1,32 @@
+<h1>Manage Posts</h1>
+
+<a href="/admin/posts/new" class="btn btn-primary">New Post</a>
+
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Author</th>
+      <th>Status</th>
+      <th>Created</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @posts.each do |post| %>
+      <tr>
+        <td><a href="/posts/<%= post.id %>"><%= post.title %></a></td>
+        <td><%= post.user.name %></td>
+        <td><span class="badge <%= post.published? ? 'published' : 'draft' %>"><%= post.published? ? 'Published' : 'Draft' %></span></td>
+        <td><%= post.created_at.strftime('%Y-%m-%d') %></td>
+        <td>
+          <a href="/admin/posts/<%= post.id %>/edit" class="btn-sm">Edit</a>
+          <form action="/admin/posts/<%= post.id %>" method="post" style="display: inline;">
+            <input type="hidden" name="_method" value="delete">
+            <button type="submit" class="btn-sm btn-danger" onclick="return confirm('Delete this post?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

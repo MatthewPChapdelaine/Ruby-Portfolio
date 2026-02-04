@@ -1,0 +1,27 @@
+<h1><%= @post.new_record? ? 'New Post' : 'Edit Post' %></h1>
+
+<form action="<%= @post.new_record? ? '/admin/posts' : "/admin/posts/#{@post.id}" %>" method="post">
+  <% unless @post.new_record? %>
+    <input type="hidden" name="_method" value="put">
+  <% end %>
+  
+  <div class="form-group">
+    <label>Title</label>
+    <input type="text" name="title" value="<%= @post.title %>" required>
+  </div>
+  
+  <div class="form-group">
+    <label>Content (Markdown)</label>
+    <textarea name="content" rows="20" required><%= @post.content %></textarea>
+  </div>
+  
+  <div class="form-group">
+    <label>
+      <input type="checkbox" name="published" value="true" <%= @post.published? ? 'checked' : '' %>>
+      Published
+    </label>
+  </div>
+  
+  <button type="submit" class="btn btn-primary">Save</button>
+  <a href="/admin/posts" class="btn">Cancel</a>
+</form>

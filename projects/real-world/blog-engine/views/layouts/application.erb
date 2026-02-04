@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Engine</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="brand">Blog Engine</a>
+      <div class="nav-links">
+        <% if authenticated? %>
+          <span>Welcome, <%= current_user.name %></span>
+          <% if admin? %>
+            <a href="/admin">Admin</a>
+          <% end %>
+          <form action="/logout" method="post" style="display: inline;">
+            <button type="submit" class="btn-link">Logout</button>
+          </form>
+        <% else %>
+          <a href="/login">Login</a>
+          <a href="/register">Register</a>
+        <% end %>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <% if @error %>
+      <div class="alert alert-error"><%= @error %></div>
+    <% end %>
+    <%= yield %>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2024 Blog Engine. A production-ready blogging platform.</p>
+    </div>
+  </footer>
+</body>
+</html>

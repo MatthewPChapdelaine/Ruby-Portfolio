@@ -1,0 +1,26 @@
+<h1>Admin Dashboard</h1>
+
+<div class="admin-stats">
+  <div class="stat-card">
+    <h3><%= @posts_count %></h3>
+    <p>Total Posts</p>
+  </div>
+  <div class="stat-card">
+    <h3><%= @comments_count %></h3>
+    <p>Total Comments</p>
+  </div>
+  <div class="stat-card">
+    <h3><%= @pending_comments %></h3>
+    <p>Pending Comments</p>
+  </div>
+  <div class="stat-card">
+    <h3><%= @users_count %></h3>
+    <p>Users</p>
+  </div>
+</div>
+
+<div class="admin-actions">
+  <a href="/admin/posts" class="btn">Manage Posts</a>
+  <a href="/admin/posts/new" class="btn btn-primary">New Post</a>
+  <a href="/admin/comments" class="btn">Manage Comments</a>
+</div>

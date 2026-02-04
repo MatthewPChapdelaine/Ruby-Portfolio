@@ -1,0 +1,20 @@
+<h1>Latest Posts</h1>
+
+<% if @posts.any? %>
+  <div class="posts-grid">
+    <% @posts.each do |post| %>
+      <article class="post-card">
+        <h2><a href="/posts/<%= post.id %>"><%= post.title %></a></h2>
+        <div class="post-meta">
+          By <%= post.user.name %> on <%= post.published_at.strftime('%B %d, %Y') %>
+        </div>
+        <div class="post-excerpt">
+          <%= truncate(post.content.gsub(/[#*`\[\]]/, ''), 300) %>
+        </div>
+        <a href="/posts/<%= post.id %>" class="btn">Read More</a>
+      </article>
+    <% end %>
+  </div>
+<% else %>
+  <p>No posts yet. Check back soon!</p>
+<% end %>
